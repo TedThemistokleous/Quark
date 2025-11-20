@@ -70,6 +70,8 @@ struct CustomQuantizeLinear : Ort::CustomOpBase<
   const char *GetExecutionProviderType() const {
 #ifdef NO_GPU
     return "CPUExecutionProvider";
+#elif defined(USE_MIGRAPHX)
+    return "MIGraphXExecutionProvider";
 #elif defined(USE_ROCM)
     return "ROCMExecutionProvider";
 #elif defined(USE_CUDA)
@@ -150,6 +152,8 @@ struct CustomDequantizeLinear : Ort::CustomOpBase<
   const char *GetExecutionProviderType() const {
 #ifdef NO_GPU
     return "CPUExecutionProvider";
+#elif defined(USE_MIGRAPHX)
+    return "MIGraphXExecutionProvider";
 #elif defined(USE_ROCM)
     return "ROCMExecutionProvider";
 #elif defined(USE_CUDA)
